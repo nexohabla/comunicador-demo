@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comunicador de papá</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Comunicador simple</p>
+          <h1>Elegir, escuchar y repetir</h1>
+        </div>
+        <div class="voice-controls" aria-label="Controles de voz">
+          <button class="icon-button" id="slowerButton" type="button" title="Hablar más lento">-</button>
+          <span id="speedLabel">Voz lenta</span>
+          <button class="icon-button" id="fasterButton" type="button" title="Hablar más rápido">+</button>
+        </div>
+      </header>
+
+      <section class="phrase-panel" aria-label="Frase actual">
+        <div class="phrase-text" id="phraseText">Tocá una tarjeta para empezar</div>
+        <div class="phrase-actions">
+          <button class="primary-action" id="speakPhraseButton" type="button">Escuchar</button>
+          <button class="secondary-action" id="clearPhraseButton" type="button">Borrar</button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" type="button" data-view="communicate">Comunicar</button>
+        <button class="tab" type="button" data-view="practice">Practicar</button>
+        <button class="tab" type="button" data-view="supports">Ayudas</button>
+        <button class="tab" type="button" data-view="custom">Familia</button>
+      </nav>
+
+      <section class="view active" id="communicateView">
+        <aside class="category-list" aria-label="Categorías" id="categoryList"></aside>
+        <div class="card-grid" id="cardGrid" aria-label="Tarjetas de comunicación"></div>
+      </section>
+
+      <section class="view" id="practiceView">
+        <div class="practice-layout">
+          <div class="practice-main">
+            <p class="practice-label">Palabra o frase</p>
+            <h2 id="practicePhrase">El niño dibuja un árbol</h2>
+            <p class="practiceHint" id="practiceHint">Primero escuchar. Después repetir juntos. Después intentar solo.</p>
+            <div class="practice-actions">
+              <button class="primary-action" id="listenPracticeButton" type="button">Escuchar</button>
+              <button class="secondary-action" id="syllableButton" type="button">Por partes</button>
+              <button class="secondary-action" id="nextPracticeButton" type="button">Siguiente</button>
+            </div>
+          </div>
+          <div class="practice-list" id="practiceList" aria-label="Frases para practicar"></div>
+        </div>
+      </section>
+
+      <section class="view" id="supportsView">
+        <div class="support-layout">
+          <section class="support-panel">
+            <p class="practice-label">Preguntas fáciles</p>
+            <h2>Responder sin armar una frase</h2>
+            <div class="yes-no-board" aria-label="Respuestas rápidas">
+              <button class="yes-button" type="button" data-say="Sí">Sí</button>
+              <button class="no-button" type="button" data-say="No">No</button>
+              <button class="maybe-button" type="button" data-say="No sé">No sé</button>
+              <button class="repeat-button" type="button" data-say="Repetí más despacio">Repetí más despacio</button>
+            </div>
+          </section>
+
+          <section class="support-panel">
+            <p class="practice-label">Clave inicial</p>
+            <h2>Empezar con una letra o sonido</h2>
+            <div class="cue-row" id="cueRow" aria-label="Claves por letra"></div>
+            <div class="cue-output" id="cueOutput">Elegí una letra para ver palabras frecuentes.</div>
+          </section>
+
+          <section class="support-panel full">
+            <p class="practice-label">Dos opciones</p>
+            <h2>Elegir entre opciones visibles</h2>
+            <div class="choice-builder">
+              <input id="choiceA" type="text" value="agua" aria-label="Opción uno" />
+              <input id="choiceB" type="text" value="mate" aria-label="Opción dos" />
+              <button class="primary-action" id="askChoiceButton" type="button">Preguntar</button>
+            </div>
+            <div class="choice-question" id="choiceQuestion">¿Querés agua o mate?</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="customView">
+        <div class="custom-panel">
+          <div>
+            <p class="practice-label">Frases de la familia</p>
+            <h2>Agregá palabras que use todos los días</h2>
+            <p class="custom-note">Quedan guardadas en este navegador. Conviene usar frases cortas y concretas.</p>
+          </div>
+          <form class="custom-form" id="customForm">
+            <label>
+              Texto del botón
+              <input id="customText" type="text" maxlength="45" placeholder="Quiero mate" />
+            </label>
+            <label>
+              Categoría
+              <select id="customCategory">
+                <option value="Quiero">Quiero</option>
+                <option value="Me pasa">Me pasa</option>
+                <option value="Personas">Personas</option>
+                <option value="Casa">Casa</option>
+                <option value="Sí y no">Sí y no</option>
+              </select>
+            </label>
+            <button class="primary-action" type="submit">Agregar</button>
+          </form>
+          <div class="saved-list" id="savedList" aria-label="Frases guardadas"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
